@@ -175,7 +175,7 @@ if (typeof document !== 'undefined' && document.getElementById('data')) {
       if (go) { $('#book-in').scrollIntoView({ behavior: still ? 'auto' : 'smooth' }); print($('#c0')); }
     };
     $('#try').addEventListener('submit', async e => { e.preventDefault(); if (bad(e.target)) return; const who = { n: $('#n').value.trim(), d: $('#d').value }; mem.set('me', who); const b = $('#try button'); b.disabled = true; try { await press(who, true); } finally { b.disabled = false; } });
-    $('#covers').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $('#book img').src = b.dataset.src; $$('#covers button').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+    $('#covers').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $('#book img').src = b.dataset.src; $('#book img').alt = $('img', b).alt; $$('#covers button').forEach(x => x.setAttribute('aria-pressed', x === b)); });
     $('#copy').addEventListener('click', async e => { const b = e.currentTarget, old = b.textContent; const text = load().then(() => manualText(book ??= manual(parse(D.sample))));
       // Safari 要在點按當下就呼叫寫入，所以把還沒算完的內容直接交給它；寫不進去時把文字攤開讓人自己複製
       try { await navigator.clipboard.write([new ClipboardItem({ 'text/plain': text.then(t => new Blob([t], { type: 'text/plain' })) })]); b.textContent = S('copied'); setTimeout(() => { b.textContent = old; }, 1800); }
